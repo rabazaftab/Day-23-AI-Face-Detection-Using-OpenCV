@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Face Detection</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="icon">👁️</div>
+
+        <div>
+            <h1>AI Face Detection</h1>
+
+            <p>
+                Upload an image and detect faces using OpenCV
+            </p>
+        </div>
+    </header>
+
+
+    <section class="upload-card">
+
+        <h2>Upload an Image</h2>
+
+        <p>
+            Supported formats: JPG, JPEG, PNG
+        </p>
+
+
+        <div
+            class="upload-box"
+            id="uploadBox"
+        >
+
+            <input
+                type="file"
+                id="imageInput"
+                accept=".jpg,.jpeg,.png"
+                hidden
+            >
+
+            <div id="uploadContent">
+
+                <div class="upload-icon">
+                    📷
+                </div>
+
+                <h3>
+                    Click to upload an image
+                </h3>
+
+                <span>
+                    or drag and drop
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="previewContainer"
+            class="preview-container hidden"
+        >
+
+            <img
+                id="imagePreview"
+                alt="Image Preview"
+            >
+
+        </div>
+
+
+        <button
+            id="detectBtn"
+            disabled
+        >
+            Detect Faces
+        </button>
+
+    </section>
+
+
+    <div
+        id="loading"
+        class="loading hidden"
+    >
+
+        <div class="spinner"></div>
+
+        <p>
+            Detecting faces...
+        </p>
+
+    </div>
+
+
+    <section
+        id="resultSection"
+        class="result-section hidden"
+    >
+
+        <div class="result-info">
+
+            <h2>
+                Detection Result
+            </h2>
+
+            <div
+                id="faceCount"
+                class="face-count"
+            >
+            </div>
+
+        </div>
+
+
+        <div class="result-image-container">
+
+            <img
+                id="resultImage"
+                alt="Face Detection Result"
+            >
+
+        </div>
+
+    </section>
+
+
+    <div
+        id="error"
+        class="error hidden"
+    ></div>
+
+</div>
+
+
+<script src="/static/script.js"></script>
+
+</body>
+
+</html>
